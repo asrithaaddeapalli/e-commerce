@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProTech Systems | Enterprise Solutions</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2563eb;       
+            --primary-dark: #1e40af;
+            --secondary: #0f172a;     
+            --accent: #f1f5f9;        
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- Navigation --- */
+        header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logo i { color: var(--primary); }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+
+        .cart-btn {
+            position: relative;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -8px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- Sections --- */
+        section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+
+        .section-header {
+            margin-bottom: 3rem;
+            text-align: left;
+        }
+        .section-header h2 {
+            font-size: 2.25rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        .section-header p { color: var(--text-light); }
+
+        /* --- Home --- */
+        #home {
+            padding-top: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+        .hero-content p {
+            font-size: 1.125rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: var(--primary-dark); }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-dark);
+            margin-left: 1rem;
+        }
+        .btn-outline:hover { border-color: var(--text-dark); }
+
+        /* --- Unique Product --- */
+        #product { background: var(--accent); border-radius: 20px; margin-top: 4rem; padding: 4rem 2rem; }
+        
+        .product-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .product-gallery img {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .product-details h3 { font-size: 1.8rem; color: var(--secondary); margin-bottom: 0.5rem; }
+        .sku { font-size: 0.875rem; color: var(--text-light); margin-bottom: 1rem; display: block; }
+        
+        .price { font-size: 2rem; font-weight: 700; color: var(--secondary); margin-bottom: 2rem; }
+        
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .feature-item { display: flex; align-items: center; gap: 0.5rem; color: var(--text-dark); font-size: 0.95rem; }
+        .feature-item i { color: var(--success); }
+
+        .quantity-wrap {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .qty-input {
+            width: 80px;
+            padding: 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        /* --- More Products --- */
+        #more-products { margin-top: 4rem; }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .pro-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: box-shadow 0.2s;
+            background: var(--white);
+        }
+        .pro-card:hover { box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+
+        .pro-card img { width: 100%; height: 200px; object-fit: contain; margin-bottom: 1.5rem; }
+        .pro-card h4 { font-size: 1.1rem; color: var(--secondary); margin-bottom: 0.5rem; }
+        .pro-card .price { font-size: 1.25rem; margin-bottom: 1rem; }
+        
+        .btn-sm {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--white);
+            border: 1px solid var(--border);
+            color: var(--text-dark);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .btn-sm:hover { background: var(--secondary); color: white; border-color: var(--secondary); }
+
+        /* --- Order / Contact Forms --- */
+        #order, #contact { background: var(--accent); border-radius: 20px; margin-top: 4rem; }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.9rem; }
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+        .form-control:focus { outline: none; border-color: var(--primary); }
+
+        .btn-block { width: 100%; font-size: 1rem; }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--secondary);
+            color: #94a3b8;
+            padding: 4rem 2rem 2rem;
+            margin-top: 6rem;
+        }
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .footer-col h4 { color: white; margin-bottom: 1.5rem; font-size: 1.1rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 0.8rem; }
+        .footer-col a { color: #94a3b8; text-decoration: none; font-size: 0.95rem; }
+        .footer-col a:hover { color: white; }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            #home, .product-layout, .footer-grid { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .nav-links { display: none; } /* Simplified for demo */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo"><i class="fas fa-cube"></i> ProTech</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#product">Product</a></li>
+                <li><a href="#more-products">Catalog</a></li>
+                <li><a href="#order">Order</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="cart-btn">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="badge">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="hero-content">
+            <h1>Enterprise Grade <br>Hardware Solutions</h1>
+            <p>Enhance productivity with our premium selection of workstations, peripherals, and smart office devices designed for professionals.</p>
+            <a href="#product" class="btn">View Featured</a>
+            <a href="#more-products" class="btn btn-outline">View Catalog</a>
+        </div>
+        <div class="hero-image">
+            <!-- MODIFIED: Modern Office Workspace -->
+            <img src="https://picsum.photos/seed/officeworkspace123/800/600" alt="Professional Workspace">
+        </div>
+    </section>
+
+    <!-- Unique Product Section -->
+    <section id="product">
+        <div class="section-header" style="margin-bottom: 2rem;">
+            <h2>Featured Product</h2>
+            <p>Engineered for performance and reliability.</p>
+        </div>
+        
+        <div class="product-layout">
+            <div class="product-gallery">
+                <!-- MODIFIED: High-tech Monitor Setup -->
+                <img src="https://picsum.photos/seed/techmonitor99/600/500" alt="Professional Monitor">
+            </div>
+            <div class="product-details">
+                <span class="sku">SKU: MON-4K-PRO-X</span>
+                <h3>UltraView 4K Pro Display</h3>
+                <div class="price">$549.00</div>
+                <p style="margin-bottom: 2rem; color: var(--text-light);">
+                    A 32-inch 4K UHD monitor with 99% sRGB color accuracy, ideal for graphic design, financial analysis, and software development.
+                </p>
+                
+                <div class="features">
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> 3840 x 2160 Resolution</div>
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> USB-C Connectivity</div>
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> Adjustable Stand</div>
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> Eye Care Tech</div>
+                </div>
+
+                <div class="quantity-wrap">
+                    <label style="font-weight: 600;">Quantity:</label>
+                    <input type="number" value="1" min="1" class="qty-input">
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-block" onclick="addToCart()">Add to Cart</button>
+                    <button class="btn btn-outline" style="margin: 0;"><i class="far fa-heart"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- More Products Grid -->
+    <section id="more-products">
+        <div class="section-header">
+            <h2>Product Catalog</h2>
+            <p>Browse our complete range of professional tools.</p>
+        </div>
+
+        <div class="product-grid">
+            <!-- Item 1 -->
+            <div class="pro-card">
+                <!-- MODIFIED: Mechanical Keyboard -->
+                <img src="https://picsum.photos/seed/mechkey55/300/200" alt="Keyboard">
+                <h4>Mechanical Keyboard Pro</h4>
+                <div class="price">$129.00</div>
+                <button class="btn-sm" onclick="addToCart()">Add to Quote</button>
+            </div>
+            <!-- Item 2 -->
+            <div class="pro-card">
+                <!-- MODIFIED: Ergonomic Mouse -->
+                <img src="https://picsum.photos/seed/mouse22/300/200" alt="Mouse">
+                <h4>Ergo Precision Mouse</h4>
+                <div class="price">$79.00</div>
+                <button class="btn-sm" onclick="addToCart()">Add to Quote</button>
+            </div>
+            <!-- Item 3 -->
+            <div class="pro-card">
+                <!-- MODIFIED: Headset -->
+                <img src="https://picsum.photos/seed/headset88/300/200" alt="Headset">
+                <h4>Noise Cancelling Headset</h4>
+                <div class="price">$199.00</div>
+                <button class="btn-sm" onclick="addToCart()">Add to Quote</button>
+            </div>
+            <!-- Item 4 -->
+            <div class="pro-card">
+                <!-- MODIFIED: Laptop/Dock -->
+                <img src="https://picsum.photos/seed/laptoppro1/300/200" alt="Docking Station">
+                <h4>Thunderbolt Dock</h4>
+                <div class="price">$249.00</div>
+                <button class="btn-sm" onclick="addToCart()">Add to Quote</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="order">
+        <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
+            <h2>Secure Checkout</h2>
+            <p>Complete your purchase securely.</p>
+        </div>
+        <div class="form-container">
+            <form onsubmit="event.preventDefault(); alert('Order Processed Successfully');">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" class="form-control" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Company Name (Optional)</label>
+                    <input type="text" class="form-control" placeholder="Acme Corp">
+                </div>
+                <div class="form-group">
+                    <label>Shipping Address</label>
+                    <input type="text" class="form-control" placeholder="123 Business Park Blvd" required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Zip Code</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-block">Proceed to Payment</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
+            <h2>Contact Sales</h2>
+            <p>Have questions about bulk orders or enterprise solutions?</p>
+        </div>
+        <div class="form-container">
+            <form onsubmit="event.preventDefault(); alert('Message Sent to Sales Team');">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" class="form-control" placeholder="you@company.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <select class="form-control">
+                        <option>General Inquiry</option>
+                        <option>Bulk Order</option>
+                        <option>Technical Support</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea class="form-control" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-block">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="color: white; margin-bottom: 1rem;"><i class="fas fa-cube"></i> ProTech</div>
+                <p style="font-size: 0.9rem; line-height: 1.6;">
+                    Providing enterprise-grade hardware solutions for modern businesses. Trusted by over 500 companies worldwide.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#">Workstations</a></li>
+                    <li><a href="#">Peripherals</a></li>
+                    <li><a href="#">Monitors</a></li>
+                    <li><a href="#">Accessories</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Partners</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Warranty</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 ProTech Systems. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        let count = 0;
+        function addToCart() {
+            count++;
+            document.getElementById('badge').innerText = count;
+        }
+    </script>
+</body>
+</html>
